@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nursing Devil · أهم أسئلة بنك الفسيولوجي</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b0f19;
+      --card: #141b2d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #ef4444;
+      --primary-hover: #f87171;
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.15);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.15);
+      --border: #243049;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; transition: background 0.2s, color 0.2s; }
+    .container { max-width: 720px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.1rem; line-height: 1.3; }
+    .brand span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .theme-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-card .label { font-size: 0.85rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+    .stat-card.correct .value { color: var(--correct); }
+    .stat-card.wrong .value { color: var(--wrong); }
+
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+    .progress-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .q-en { direction: ltr; text-align: left; font-size: 1.08rem; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+    .q-ar { font-size: 0.96rem; color: var(--muted); margin-bottom: 18px; line-height: 1.5; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      direction: ltr;
+      text-align: left;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); font-weight: 700; }
+    .opt-btn:disabled { cursor: default; }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border-right: 4px solid var(--primary);
+      display: none;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .explanation.show { display: block; }
+    .explanation strong { color: var(--correct); }
+
+    .nav { display: flex; justify-content: space-between; gap: 10px; }
+    .nav button {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    .result-box { text-align: center; display: none; }
+    .result-box h2 { margin-bottom: 10px; }
+    .result-score { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 12px 0; }
+    .restart-btn {
+      margin-top: 16px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="logo.jpg" alt="Nursing Devil Logo" />
+        <div>
+          <h1>أهم أسئلة بنك الفسيولوجي</h1>
+          <span>Nursing Devil · الجزء الأول (30 سؤال)</span>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn">نهاري ☀️</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card correct">
+        <div class="label">الصح</div>
+        <div class="value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="label">الغلط</div>
+        <div class="value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">النسبة</div>
+        <div class="value" id="percentVal">0%</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span>التقدم في التدريب</span>
+        <span id="progressText">سؤال 1 من 30</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quizBox">
+      <div class="q-en" id="qEn"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="explanation" id="expBox"></div>
+    </div>
+
+    <div class="card result-box" id="resultBox">
+      <h2>انتهى التدريب على الجزء الأول!</h2>
+      <div class="result-score" id="finalScore">0 / 30</div>
+      <p id="finalGrade" style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;"></p>
+      <p id="finalDetails" style="color: var(--muted);"></p>
+      <button class="restart-btn" onclick="restartQuiz()">أعد التدريب</button>
+    </div>
+
+    <div class="nav" id="navBox">
+      <button class="secondary" id="prevBtn" onclick="prevQ()">السابق</button>
+      <button id="nextBtn" onclick="nextQ()">التالي</button>
+    </div>
+
+    <footer>Nursing Devil · LVL 1 Physiology QBank</footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        en: "1. Which of the following is NOT a function of plasma protein:",
+        ar: "أنهي من دول مش من وظايف بروتين البلازما؟",
+        options: ["A. Carry oxygen", "B. Maintain pH", "C. Maintain osmotic pressure", "D. Coagulation of blood"],
+        answer: 0,
+        ansText: "نقل الأكسجين",
+        exp: "بروتينات البلازما وظيفتها تحافظ على الضغط الأسموزي والـ pH وتشارك في التجلط. نقل الأكسجين شغل الهيموجلوبين جوه كرات الدم الحمراء مش شغل بروتين البلازما."
+      },
+      {
+        en: "2. Plasma consists of 90-92% of:",
+        ar: "البلازما بتتكون من 90 إلى 92 في المية من:",
+        options: ["A. Formed elements", "B. Hemoglobin", "C. Plasma proteins", "D. Water"],
+        answer: 3,
+        ansText: "الماء",
+        exp: "البلازما معظمها ماء بنسبة 90 لـ 92 في المية، والباقي بروتينات وأملاح وغازات."
+      },
+      {
+        en: "3. The majority of plasma proteins are produced by the:",
+        ar: "أغلب بروتينات البلازما بيتصنع في:",
+        options: ["A. Bone marrow", "B. Kidney", "C. Liver", "D. Thyroid gland"],
+        answer: 2,
+        ansText: "الكبد",
+        exp: "الكبد هو مصنع معظم بروتينات البلازما زي الألبومين والفيبرينوجين. الاستثناء الوحيد هو الجلوبيولين المناعي بيتصنع في الخلايا البلازمية."
+      },
+      {
+        en: "4. Identify the types of formed elements:",
+        ar: "حدد أنواع العناصر المتكونة في الدم:",
+        options: ["A. Albumin, globulins and fibrinogen", "B. Albumins, globulins and glycogen", "C. Erythrocytes, leukocytes and platelets", "D. Neutrophils, basophils and eosinophils"],
+        answer: 2,
+        ansText: "كرات الدم الحمراء والبيضاء والصفائح الدموية",
+        exp: "العناصر المتكونة هي الخلايا اللي في الدم: الحمراء والبيضاء والصفائح. البروتينات زي الألبومين والجلوبيولين تبقى جزء من البلازما."
+      },
+      {
+        en: "5. In adults, blood cells are produced in the:",
+        ar: "عند البالغين، خلايا الدم بتتكون في:",
+        options: ["A. Kidneys", "B. Liver", "C. Spleen", "D. Red bone marrow"],
+        answer: 3,
+        ansText: "نخاع العظم الأحمر",
+        exp: "في الكبار كل خلايا الدم بتتكون في نخاع العظم الأحمر. الكبد والطحال بيصنعوها بس في الجنين."
+      },
+      {
+        en: "6. Identify the formed element that functions in initiating the process of blood clotting:",
+        ar: "أنهي عنصر متكون بيبدأ عملية تجلط الدم؟",
+        options: ["A. Basophils", "B. Erythrocytes", "C. Neutrophils", "D. Platelets"],
+        answer: 3,
+        ansText: "الصفائح الدموية",
+        exp: "الصفائح الدموية هي أول من يشتغل وقت الإصابة، بتلزق وتكون سدادة وبتفرز عوامل تبدأ التجلط."
+      },
+      {
+        en: "7. Identify the substance that helps to convert fibrinogen into fibrin:",
+        ar: "أنهي مادة بتحول الفيبرينوجين لفيبرين؟",
+        options: ["A. Thrombin", "B. Prothrombin", "C. Vitamin K", "D. Fibrin activator"],
+        answer: 0,
+        ansText: "الثرومبين",
+        exp: "الثرومبين هو الإنزيم اللي بيقطع الفيبرينوجين ويحوله لفيبرين، والفيبرين هو شبكة الجلطة. البروثرومبين هو الشكل الخامل بتاعه."
+      },
+      {
+        en: "8. Identify the substance that converts prothrombin to thrombin:",
+        ar: "أنهي مادة بتحول البروثرومبين لثرومبين؟",
+        options: ["A. Fibrin", "B. Prothrombin activator", "C. Vitamin K", "D. Fibrinogen"],
+        answer: 1,
+        ansText: "منشط البروثرومبين",
+        exp: "منشط البروثرومبين بيحول البروثرومبين لثرومبين، وده الخطوة الأساسية في المسار المشترك للتجلط."
+      },
+      {
+        en: "9. What mineral is necessary for blood coagulation?",
+        ar: "أنهي معدن لازم لتجلط الدم؟",
+        options: ["A. Potassium", "B. Sodium", "C. Barium", "D. Calcium"],
+        answer: 3,
+        ansText: "الكالسيوم",
+        exp: "الكالسيوم مهم في معظم خطوات التجلط، ولو اتشال من الدم الدم مش بيتجلط."
+      },
+      {
+        en: "10. Hemorrhage bleeding disorders may result from a deficiency of vitamin:",
+        ar: "اضطرابات النزيف ممكن تحصل من نقص فيتامين:",
+        options: ["A. B12", "B. D", "C. K", "D. C"],
+        answer: 2,
+        ansText: "فيتامين K",
+        exp: "فيتامين K لازم عشان الكبد يصنع عوامل التجلط 2 و7 و9 و10. نقصه معناه نزيف."
+      },
+      {
+        en: "11. Plasma minus fibrinogen and prothrombin is called:",
+        ar: "البلازما من غير الفيبرينوجين والبروثرومبين اسمها:",
+        options: ["A. Lymph", "B. Serum", "C. Tissue fluid", "D. Interstitial fluid"],
+        answer: 1,
+        ansText: "السيرم",
+        exp: "السيرم هو البلازما بعد التجلط، يعني من غير الفيبرينوجين والبروثرومبين وعوامل التجلط اللي اتستهلكت."
+      },
+      {
+        en: "12. The majority of clotting factors are produced by the:",
+        ar: "أغلب عوامل التجلط بيتصنع في:",
+        options: ["A. Bone marrow", "B. Kidneys", "C. Liver", "D. Platelets"],
+        answer: 2,
+        ansText: "الكبد",
+        exp: "الكبد بيصنع أغلب عوامل التجلط عشان كده أمراض الكبد بتسبب ميل للنزيف."
+      },
+      {
+        en: "13. What is a low platelet count called?",
+        ar: "إيه اسم انخفاض عدد الصفائح؟",
+        options: ["A. Coagulation", "B. Hemorrhage", "C. Thrombocytopenia", "D. Hemostasis"],
+        answer: 2,
+        ansText: "نقص الصفائح الدموية (Thrombocytopenia)",
+        exp: "نقص عدد الصفائح اسمه ثرومبوسيتوبينيا، والمريض بيبقى عنده نزيف تحت الجلد وفرفرية."
+      },
+      {
+        en: "14. A group of inherited clotting disorders called hemophilia are due to:",
+        ar: "مجموعة اضطرابات التجلط الوراثية اللي اسمها الهيموفيليا سببها:",
+        options: ["A. A deficiency of platelets", "B. A deficiency of clotting factors", "C. An excessive number of platelets", "D. None of the above"],
+        answer: 1,
+        ansText: "نقص عوامل التجلط",
+        exp: "الهيموفيليا مرض وراثي بسبب نقص عامل تجلط (العامل 8 أو 9). الصفائح فيها طبيعية."
+      },
+      {
+        en: "15. A blood clot that forms and stays in an unbroken blood vessel is a:",
+        ar: "جلطة بتتكون وتفضل جوه وعاء دموي سليم اسمها:",
+        options: ["A. Thrombus", "B. Embolus", "C. Prothrombin activator", "D. Edema"],
+        answer: 0,
+        ansText: "جلطة موضعية (Thrombus)",
+        exp: "الجلطة اللي بتتكون وتفضل مكانها في وعاء سليم اسمها ثرومبوس. لو انفصلت وسافرت مع الدم تبقى إمبولس."
+      },
+      {
+        en: "16. The most abundant molecule present in blood plasma is:",
+        ar: "أكثر جزيء موجود في بلازما الدم:",
+        options: ["A. Fibrinogen", "B. Albumin", "C. Water", "D. Glucose"],
+        answer: 2,
+        ansText: "الماء",
+        exp: "أكثر جزيء في البلازما هو الماء، لأنه بيمثل حوالي 91 في المية منها. أكثر بروتين فيها هو الألبومين."
+      },
+      {
+        en: "17. Which of the following begins the common pathway in blood clotting?",
+        ar: "أنهي حاجة من دول بتبدأ المسار المشترك في تجلط الدم؟",
+        options: ["A. Formation of a prothrombin activator", "B. Release of tissue factor from tissues", "C. Formation of fibrinogen", "D. Release of thromboplastin"],
+        answer: 0,
+        ansText: "تكوين منشط البروثرومبين",
+        exp: "المسار المشترك بيبدأ لما يتكون منشط البروثرومبين."
+      },
+      {
+        en: "18. Vascular spasms and platelet plug formation are stages in:",
+        ar: "تقلص الأوعية وتكوين سدادة الصفائح مراحل في:",
+        options: ["A. Hemostasis", "B. Agglutination", "C. Hemopoiesis", "D. Erythropoiesis"],
+        answer: 0,
+        ansText: "وقف النزيف (Hemostasis)",
+        exp: "وقف النزيف بيحصل على ثلاث خطوات: انقباض الوعاء، سدادة الصفائح، ثم التجلط."
+      },
+      {
+        en: "19. Which of the following events occur first?",
+        ar: "أنهي حدث من دول بيحصل الأول؟",
+        options: ["A. Coagulation", "B. Platelet adhesion", "C. Platelet release reaction", "D. Platelet plug formation"],
+        answer: 1,
+        ansText: "التصاق الصفائح",
+        exp: "أول حاجة بتحصل التصاق الصفائح بالكولاجين المكشوف، وبعده تفرز محتوياتها وتتجمع وتكون السدادة، وبعدها التجلط."
+      },
+      {
+        en: "20. Neutrophils are active in:",
+        ar: "العدلات نشيطة في:",
+        options: ["A. Phagocytosis", "B. Blood coagulation", "C. Antibody formation", "D. White blood cell formation"],
+        answer: 0,
+        ansText: "البلعمة",
+        exp: "العدلات هي خلايا البلعمة الأساسية، بتبلع البكتيريا والحطام."
+      },
+      {
+        en: "21. The normal liver does not synthesize this protein:",
+        ar: "الكبد الطبيعي مش بيصنع البروتين ده:",
+        options: ["A. Albumin", "B. Fibrinogen", "C. Immunoglobulin", "D. Prothrombin"],
+        answer: 2,
+        ansText: "الجلوبيولين المناعي",
+        exp: "الكبد بيصنع الألبومين والفيبرينوجين والبروثرومبين، لكن الجلوبيولين المناعي بتصنعه الخلايا البلازمية."
+      },
+      {
+        en: "22. Most abundant blood cells in the human body are:",
+        ar: "أكثر خلايا الدم عدداً في جسم الإنسان:",
+        options: ["A. WBCs", "B. RBCs", "C. Platelets", "D. Plasma Cells"],
+        answer: 1,
+        ansText: "كرات الدم الحمراء",
+        exp: "كرات الدم الحمراء هي الأكثر عدداً في الجسم، حوالي 5 مليون في الملليمتر المكعب."
+      },
+      {
+        en: "23. Which component of protein contribute to maximum percentage to total plasma protein:",
+        ar: "أنهي مكون بروتيني بيساهم بأكبر نسبة من إجمالي بروتين البلازما؟",
+        options: ["A. Albumin", "B. Globulin", "C. Fibrinogen", "D. Prothrombin"],
+        answer: 0,
+        ansText: "الألبومين",
+        exp: "الألبومين حوالي 60 في المية من بروتين البلازما، الجلوبيولين 35% والفيبرينوجين 5%."
+      },
+      {
+        en: "24. Viscosity of blood increases with rise in:",
+        ar: "لزوجة الدم بتزيد مع زيادة:",
+        options: ["A. Albumin", "B. Globulin", "C. Fibrinogen", "D. Prothrombin"],
+        answer: 2,
+        ansText: "الفيبرينوجين",
+        exp: "الفيبرينوجين له جزيئات طويلة ولزجة، فهو أكثر بروتين بيزود لزوجة الدم لما يزيد."
+      },
+      {
+        en: "25. A 45-year-old man has diarrhea and stool positive for parasitic eggs. Which WBC would be elevated?",
+        ar: "راجل عنده 45 سنة وعينة البراز فيها بيض طفيليات، أنهي نوع من كرات الدم البيضاء هيزيد؟",
+        options: ["A. Eosinophils", "B. Neutrophils", "C. T lymphocytes", "D. B lymphocytes"],
+        answer: 0,
+        ansText: "الحمضات (Eosinophils)",
+        exp: "الطفيليات والحساسية بتزود الحمضات."
+      },
+      {
+        en: "26. Blood cell destruction occurs mainly in the:",
+        ar: "تكسير خلايا الدم بيحصل أساساً في:",
+        options: ["A. Bone marrow", "B. Blood vessels", "C. Kidneys", "D. Spleen"],
+        answer: 3,
+        ansText: "الطحال",
+        exp: "الطحال هو مقبرة كرات الدم الحمراء، بتتهدم فيه لما عمرها يخلص."
+      },
+      {
+        en: "27. Severe depression of the bone marrow may result in:",
+        ar: "الهبوط الشديد في نخاع العظم ممكن يسبب:",
+        options: ["A. Microcytic hypochromic anaemia", "B. Increased number of granulocytes", "C. Aplastic anaemia, leucopenia, and thrombocytopenia", "D. Increased coagulability of the blood"],
+        answer: 2,
+        ansText: "أنيميا لا تنسجية ونقص كرات الدم البيضاء والصفائح",
+        exp: "تثبيط النخاع بيوقف تصنيع كل الخلايا."
+      },
+      {
+        en: "28. The most important function of neutrophils & monocytes is:",
+        ar: "أهم وظيفة للعدلات والخلايا الوحيدة:",
+        options: ["A. Phagocytosis", "B. Blood coagulation", "C. Diapedesis", "D. Antibody production"],
+        answer: 0,
+        ansText: "البلعمة",
+        exp: "أهم وظيفة للعدلات والخلايا وحيدة النواة هي البلعمة والتهام البكتيريا."
+      },
+      {
+        en: "29. The immune responses against the body's own proteins produce:",
+        ar: "الاستجابات المناعية ضد بروتينات الجسم نفسه بتسبب:",
+        options: ["A. Haemophilia", "B. Purpura", "C. Autoimmune diseases", "D. Heart failure"],
+        answer: 2,
+        ansText: "أمراض المناعة الذاتية",
+        exp: "لما الجسم يهاجم بروتيناته هو بيحصل أمراض المناعة الذاتية زي السكر النوع الأول والروماتويد."
+      },
+      {
+        en: "30. Prevention or stoppage of blood loss is:",
+        ar: "منع أو وقف فقدان الدم هو:",
+        options: ["A. Leukopoiesis", "B. Homeostasis", "C. Hemostasis", "D. Thrombopoiesis"],
+        answer: 2,
+        ansText: "وقف النزيف (Hemostasis)",
+        exp: "وقف النزيف اسمه الهيموستازيس. انتبه لحرف الهوموستازيس لأنه معناه الثبات الداخلي."
+      }
+    ];
+
+    let current = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+
+    const qEn = document.getElementById("qEn");
+    const qAr = document.getElementById("qAr");
+    const optionsBox = document.getElementById("optionsBox");
+    const expBox = document.getElementById("expBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const correctEl = document.getElementById("correctCount");
+    const wrongEl = document.getElementById("wrongCount");
+    const percentEl = document.getElementById("percentVal");
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+    const navBox = document.getElementById("navBox");
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = document.body.classList.contains("dark") ? "نهاري ☀️" : "ليلي 🌙";
+    });
+
+    function updateStats() {
+      let c = 0, w = 0;
+      userAnswers.forEach((ans, i) => {
+        if (ans !== null) {
+          if (ans === questions[i].answer) c++;
+          else w++;
+        }
+      });
+      correctEl.textContent = c;
+      wrongEl.textContent = w;
+      const total = c + w;
+      percentEl.textContent = total ? Math.round((c / total) * 100) + "%" : "0%";
+    }
+
+    function render() {
+      const q = questions[current];
+      qEn.textContent = q.en;
+      qAr.textContent = q.ar;
+      progressText.textContent = `سؤال ${current + 1} من ${questions.length}`;
+      progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      optionsBox.innerHTML = "";
+      expBox.classList.remove("show");
+      expBox.innerHTML = "";
+
+      const picked = userAnswers[current];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        if (picked !== null) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === picked) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        optionsBox.appendChild(btn);
+      });
+
+      if (picked !== null) {
+        expBox.innerHTML = `<strong>الإجابة الصح:</strong> ${q.ansText}<br>${q.exp}`;
+        expBox.classList.add("show");
+      }
+
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === questions.length - 1 ? "عرض النتيجة" : "التالي";
+      updateStats();
+    }
+
+    function selectAnswer(idx) {
+      userAnswers[current] = idx;
+      render();
+    }
+
+    function prevQ() {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    }
+
+    function nextQ() {
+      if (current < questions.length - 1) {
+        current++;
+        render();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let c = 0, w = 0;
+      userAnswers.forEach((ans, i) => {
+        if (ans === questions[i].answer) c++;
+        else if (ans !== null) w++;
+      });
+      const pct = Math.round((c / questions.length) * 100);
+      let grade = pct >= 85 ? "ممتاز" : pct >= 75 ? "جيد جداً" : pct >= 65 ? "جيد" : pct >= 50 ? "مقبول" : "محتاج مراجعة";
+
+      quizBox.style.display = "none";
+      navBox.style.display = "none";
+      resultBox.style.display = "block";
+      document.getElementById("finalScore").textContent = `${c} / ${questions.length}`;
+      document.getElementById("finalGrade").textContent = `التقدير: ${grade} (${pct}%)`;
+      document.getElementById("finalDetails").textContent = `الصح: ${c} · الغلط: ${w}`;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      userAnswers.fill(null);
+      quizBox.style.display = "block";
+      navBox.style.display = "flex";
+      resultBox.style.display = "none";
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
